@@ -1,0 +1,53 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Armada {
+  id         Int      @id @default(autoincrement())
+  nama       String
+  slug       String   @unique
+  merk       String
+  tahun      Int
+  kapasitas  Int
+  transmisi  String
+  hargaMulai Int
+  fotoUrl    String
+  deskripsi  String
+  keunggulan String[]
+  createdAt  DateTime @default(now())
+}
+
+model Testimonial {
+  id           Int      @id @default(autoincrement())
+  namaCustomer String
+  tipeMobil    String
+  isi          String
+  createdAt    DateTime @default(now())
+}
+
+model Blog {
+  id          Int      @id @default(autoincrement())
+  judul       String
+  slug        String   @unique
+  konten      String
+  fotoCover   String
+  publishedAt DateTime @default(now())
+  createdAt   DateTime @default(now())
+}
+
+model AdminUser {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+}
