@@ -1,3 +1,5 @@
+export const revalidate = 0
+
 import Hero from '@/components/Hero'
 import SectionArmada from '@/components/SectionArmada'
 import SectionTentang from '@/components/SectionTentang'
