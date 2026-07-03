@@ -1,3 +1,5 @@
+export const revalidate = 0
+
 import Link from "next/link";
 import { Calendar, ArrowRight, ArrowLeft } from "lucide-react";
 import prisma from "@/lib/prisma";
